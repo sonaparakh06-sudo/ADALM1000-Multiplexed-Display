@@ -84,7 +84,7 @@ The 74HC164 has 8 outputs wired to the segments of all three digits in parallel,
 
 ## Known limitations
 
-- Each pin change goes over USB and takes about a millisecond, so the refresh is slow: measured **[fill in] full scans per second**. Expect some flicker and a dimmer display than a normal driver would give.
+-Each digital pin change requires a USB control transfer, limiting the achievable display refresh rate. This can result in visible flickering and reduced brightness compared to a dedicated seven-segment display driver.
 - The 74HC164 has no latch, so the segments briefly show shifting data while a new pattern is loaded.
 - Channel B can't be toggled fast enough to act as the third digit select (it causes a `WriteTimeout`), which is why the left digit needs a NOR gate on PIO 2 and PIO 3.
 
